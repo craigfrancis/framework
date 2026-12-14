@@ -523,7 +523,7 @@
 
 	}
 
-	class url_immutable implements JsonSerializable {
+	final class url_immutable implements JsonSerializable {
 
 		private $value = NULL;
 
