@@ -9,7 +9,7 @@
 // [...]
 //
 // 			public static function _test_mode_enable() {
-// 				if (!str_starts_with(debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 1)[0]['file'], FRAMEWORK_ROOT)) {
+// 				if (!str_starts_with((debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 1)[0]['file'] ?? ''), FRAMEWORK_ROOT . '/')) {
 // 					trigger_error('Only the framework can enable the secret test mode', E_USER_ERROR);
 // 					exit();
 // 				}

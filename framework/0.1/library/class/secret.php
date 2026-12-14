@@ -260,7 +260,7 @@
 
 			public static function _folder_get($sub_folder = NULL) {
 
-				if (!str_starts_with(debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 1)[0]['file'], FRAMEWORK_ROOT)) {
+				if (!str_starts_with((debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 1)[0]['file'] ?? ''), FRAMEWORK_ROOT . '/')) {
 					trigger_error('Only the framework can use the secret::_folder_get() method', E_USER_ERROR);
 					exit();
 				}
@@ -288,7 +288,7 @@
 
 			public static function _data_get() {
 
-				if (!str_starts_with(debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 1)[0]['file'], FRAMEWORK_ROOT)) {
+				if (!str_starts_with((debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 1)[0]['file'] ?? ''), FRAMEWORK_ROOT . '/')) {
 					trigger_error('Only the framework can use the secret::_data_get() method', E_USER_ERROR);
 					exit();
 				}
@@ -322,7 +322,7 @@
 
 			public static function _data_write($data_text, $data_path = NULL) {
 
-				if (!str_starts_with(debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 1)[0]['file'], FRAMEWORK_ROOT)) {
+				if (!str_starts_with((debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 1)[0]['file'] ?? ''), FRAMEWORK_ROOT . '/')) {
 					trigger_error('Only the framework can use the secret::_data_write() method', E_USER_ERROR);
 					exit();
 				}
