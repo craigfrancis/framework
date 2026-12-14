@@ -158,7 +158,7 @@ Abbreviations:
 							$lock = new lock($config['lock_name']);
 							$lock->time_out_set($config['lock_time_out']);
 
-							$lock_attempts = (1 + max(0, intval($config['lock_retry_count'])));
+							$lock_attempts = (1 + max(0, intval($config['lock_retry_count']))); // Could change to $lock->open_wait()... or $lock->open_wait($max_wait, $config['lock_retry_delay'])?
 							$lock_try = 0;
 							$lock_opened = false;
 

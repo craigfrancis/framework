@@ -297,6 +297,33 @@
 
 			}
 
+			public function open_wait($max_wait = NULL, $retry_delay = 0.3) {
+
+				if ($max_wait === NULL) {
+					$max_wait = $this->time_out;
+				}
+
+				$end = (microtime(true) + max(0, $max_wait));
+
+				$retry_delay = max(0.05, $retry_delay);
+
+				while (true) {
+
+					if ($this->open()) {
+						return true;
+					}
+
+					$remaining = ($end - microtime(true));
+					if ($remaining <= 0) {
+						return false;
+					}
+
+					usleep(intval(min($retry_delay, $remaining) * 1000000));
+
+				}
+
+			}
+
 			public function close() {
 
 				if ($this->lock_fp) {
