@@ -240,7 +240,7 @@
 
 				} else {
 
-					if (preg_match('/^([0-9]+)-(.+)$/', $auth_token, $matches)) {
+					if (preg_match('/^([0-9]+)-(.+)\z/', $auth_token, $matches)) {
 						$session_id = intval($matches[1]);
 						$session_pass = $matches[2];
 					} else {

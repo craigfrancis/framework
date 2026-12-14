@@ -82,7 +82,7 @@
 			public function schemes_allowed_set($schemes) {
 				$this->schemes = [];
 				foreach ($schemes as $scheme) {
-					if (!preg_match('/^[a-z][a-z0-9\+\-\.]+$/i', $scheme)) { // https://url.spec.whatwg.org/ - A URL-scheme string must be one ASCII alpha, followed by zero or more of ASCII alphanumeric, U+002B (+), U+002D (-), and U+002E (.)
+					if (!preg_match('/^[a-z][a-z0-9\+\-\.]+\z/i', $scheme)) { // https://url.spec.whatwg.org/ - A URL-scheme string must be one ASCII alpha, followed by zero or more of ASCII alphanumeric, U+002B (+), U+002D (-), and U+002E (.)
 						throw new error_exception('Invalid scheme provided', $scheme);
 					} else if (strtolower($scheme) == 'javascript') {
 						throw new error_exception('You are not allowed javascript URLs, they are far too dangerous');
@@ -189,7 +189,7 @@
 					if ($this->scheme == 'tel') {
 
 						$ext = ($this->parameters['ext'] ?? ''); // https://datatracker.ietf.org/doc/html/rfc3966
-						if (preg_match('/^[0-9]+$/', $ext)) {
+						if (preg_match('/^[0-9]+\z/', $ext)) {
 							$output .= ';ext=' . $ext;
 						}
 
@@ -488,7 +488,7 @@
 
 						} else if ($scheme == 'tel') {
 
-							if (preg_match('/^\+[0-9]+$/', ($this->path_data['path'] ?? ''))) { // https://datatracker.ietf.org/doc/html/rfc3966
+							if (preg_match('/^\+[0-9]+\z/', ($this->path_data['path'] ?? ''))) { // https://datatracker.ietf.org/doc/html/rfc3966
 								$output .= $this->path_data['path'];
 							} else {
 								throw new error_exception('When creating a "tel:" URL, start with a "+" (to make it a global-number), and only use digits (to avoid parsing issues)', debug_dump($this->path_data ?? 'NULL'));

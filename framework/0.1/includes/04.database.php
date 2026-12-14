@@ -168,9 +168,9 @@
 			}
 
 			foreach ($identifiers as $identifier_name => $identifier_value) {
-				if (!preg_match('/^[a-z0-9_]+$/', strval($identifier_name))) {
+				if (!preg_match('/^[a-z0-9_]+\z/', strval($identifier_name))) {
 					throw new Exception('Invalid identifier name "' . $identifier_name . '"');
-				} else if (!preg_match('/^[a-z0-9_]+$/', $identifier_value)) {
+				} else if (!preg_match('/^[a-z0-9_]+\z/', $identifier_value)) {
 					throw new Exception('Invalid identifier value "' . $identifier_value . '"');
 				} else {
 					$sql = str_replace('{' . $identifier_name . '}', '`' . $identifier_value . '`', $sql);

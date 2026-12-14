@@ -482,7 +482,7 @@
 					}
 
 					$timestamp_original = request('o');
-					if (preg_match('/^[0-9]{10,}$/', $timestamp_original)) {
+					if (preg_match('/^[0-9]{10,}\z/', $timestamp_original)) {
 						$timestamp_diff = (time() - $timestamp_original);
 						$timestamp_spam = ($timestamp_diff < $config['time_min'] || $timestamp_diff > $config['time_max']);
 					} else {
