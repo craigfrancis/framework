@@ -547,6 +547,14 @@
 			return $this->value;
 		}
 
+		public function __unserialize($data) {
+			throw new error_exception('Cannot unserialize');
+		}
+
+		public function __wakeup() {
+			throw new error_exception('Cannot unserialize');
+		}
+
 	}
 
 	// require_once(FRAMEWORK_ROOT . '/library/tests/class-url.php');

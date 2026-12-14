@@ -241,6 +241,14 @@
 			return $this->value;
 		}
 
+		public function __unserialize($data) {
+			throw new error_exception('Cannot unserialize');
+		}
+
+		public function __wakeup() {
+			throw new error_exception('Cannot unserialize');
+		}
+
 	}
 
 	function base64_encode_rfc4648($text) {
