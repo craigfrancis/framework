@@ -527,14 +527,11 @@
 
 		private $value = NULL;
 
-		public function __construct($value, $source) {
-
+		public function __construct($value) {
 			if (!str_starts_with((debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 1)[0]['file'] ?? ''), FRAMEWORK_ROOT . '/')) {
 				throw new error_exception('Do not create a "url_immutable" object directly, use a "url" helper.');
 			}
-
 			$this->value = $value;
-
 		}
 
 		public function _debug_dump() {
