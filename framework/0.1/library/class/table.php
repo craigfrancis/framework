@@ -1045,7 +1045,7 @@
 
 						}
 
-						fputcsv($fp, $csv_output);
+						fputcsv($fp, $csv_output, ',', '"', '', "\r\n");
 
 					}
 
@@ -1066,7 +1066,7 @@
 
 						}
 
-						fputcsv($fp, $csv_output);
+						fputcsv($fp, $csv_output, ',', '"', '', "\r\n");
 
 					}
 
@@ -1075,7 +1075,7 @@
 
 					if (count($this->rows) == 0) {
 
-						fputcsv($fp, array($this->csv_cleanup($this->_html_to_text($this->no_records_html))));
+						fputcsv($fp, [$this->csv_cleanup($this->_html_to_text($this->no_records_html))], ',', '"', '', "\r\n");
 
 					}
 
@@ -1098,7 +1098,7 @@
 
 							}
 
-							fputcsv($fp, $csv_output);
+							fputcsv($fp, $csv_output, ',', '"', '', "\r\n");
 
 						}
 

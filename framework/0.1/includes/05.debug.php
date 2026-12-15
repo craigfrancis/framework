@@ -77,7 +77,7 @@
 				}
 
 				if (($fp = fopen($log_file, 'a')) !== false) {
-					fputcsv($fp, $log_values, ',', '"', '');
+					fputcsv($fp, $log_values, ',', '"', '', "\n");
 					fclose($fp);
 				}
 

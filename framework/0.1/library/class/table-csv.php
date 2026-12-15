@@ -49,11 +49,11 @@
 							$this->direct_headings = false;
 						} else {
 							$this->direct_headings = true; // array_keys($row)
-							fputcsv($this->direct_fp, array_keys($row), $this->field_separator);
+							fputcsv($this->direct_fp, array_keys($row), $this->field_separator, '"', '', "\r\n");
 						}
 					}
 
-					fputcsv($this->direct_fp, $row, $this->field_separator);
+					fputcsv($this->direct_fp, $row, $this->field_separator, '"', '', "\r\n");
 					flush();
 
 				} else {
@@ -210,11 +210,11 @@
 
 					$first = reset($this->rows);
 					if ($first !== false && !array_is_list($first)) {
-						fputcsv($fp, array_keys($first), $this->field_separator);
+						fputcsv($fp, array_keys($first), $this->field_separator, '"', '', "\r\n");
 					}
 
 					foreach ($this->rows as $row) {
-						fputcsv($fp, $row, $this->field_separator);
+						fputcsv($fp, $row, $this->field_separator, '"', '', "\r\n");
 					}
 
 				//--------------------------------------------------
