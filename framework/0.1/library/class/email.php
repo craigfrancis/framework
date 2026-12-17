@@ -781,29 +781,31 @@
 						//   https://www.php.net/manual/en/regexp.reference.escape.php
 						//   https://pcre.org/current/doc/html/pcre2pattern.html
 
-					if (preg_match('/^[a-z0-9\.\-]+@[a-z0-9\.\-]+$/i', $envelope_sender)) { // Must be very restricted, is_email() might be fine but is difficult to be sure, and filter_var($email, FILTER_VALIDATE_EMAIL) is far too relaxed.
+					if ($envelope_sender != '') {
+						if (preg_match('/^[a-z0-9\.\-]+@[a-z0-9\.\-]+$/i', $envelope_sender)) { // Must be very restricted, is_email() might be fine but is difficult to be sure, and filter_var($email, FILTER_VALIDATE_EMAIL) is far too relaxed.
 
-							// Because $additional_parameters (named extra_cmd in php-src) is passed though php_escape_shell_cmd(), aka escapeshellcmd(), it means escapeshellarg() does not work as intended.
-							//   https://github.com/php/php-src/blob/master/ext/standard/mail.c#L343
-							//
-							// $email = "a' b";
-							// echo escapeshellarg($email);
-							//
-							//   'a'\'' b'
-							//
-							// $param = '-f ' . escapeshellarg($email);
-							// echo escapeshellcmd($param);
-							//
-							//   -f 'a'\\'' b\'
+								// Because $additional_parameters (named extra_cmd in php-src) is passed though php_escape_shell_cmd(), aka escapeshellcmd(), it means escapeshellarg() does not work as intended.
+								//   https://github.com/php/php-src/blob/master/ext/standard/mail.c#L343
+								//
+								// $email = "a' b";
+								// echo escapeshellarg($email);
+								//
+								//   'a'\'' b'
+								//
+								// $param = '-f ' . escapeshellarg($email);
+								// echo escapeshellcmd($param);
+								//
+								//   -f 'a'\\'' b\'
 
-						$additional_parameters = '-f ' . $envelope_sender;
+							$additional_parameters = '-f ' . $envelope_sender;
 
-					} else if ($envelope_sender != '') {
+						} else {
 
-						$additional_parameters = '-f ' . escapeshellarg($envelope_sender);
+							$additional_parameters = '-f ' . escapeshellarg($envelope_sender);
 
-						report_add('Deprecated: The "envelope sender" must be a simple, easy to validate, email address (' . $envelope_sender . ')', 'notice');
+							report_add('Deprecated: The "envelope sender" must be a simple, easy to validate, email address (' . $envelope_sender . ')', 'notice');
 
+						}
 					}
 
 				}
