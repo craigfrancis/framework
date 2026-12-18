@@ -81,6 +81,12 @@
 					$building_name .= ($building_name == '' ? '' : '-') . $folder;
 					$building_stack[] = $folder;
 
+					if (strlen($building_path) > PHP_MAXPATHLEN) {
+						$action_controller_id = NULL;
+						$controller_log[] = 'Controller path length limit reached';
+						break;
+					}
+
 					$controller_path = CONTROLLER_ROOT . $building_path . '.php';
 					$controller_name = str_replace('-', '_', $building_name) . '_controller';
 
