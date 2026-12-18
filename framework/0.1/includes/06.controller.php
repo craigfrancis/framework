@@ -163,7 +163,7 @@
 				//--------------------------------------------------
 				// Find action methods
 
-					$actions = array('action_index' => $route_stack);
+					$actions = ['action_index' => $route_stack];
 
 					$next_action = str_replace('-', '_', reset($route_stack));
 					if ($next_action) {
@@ -309,7 +309,7 @@
 				$controller = NULL;
 			}
 
-			return array($action_route_stack_used, $controller, $action_method, $action_route_stack_pending);
+			return [$action_route_stack_used, $controller, $action_method, $action_route_stack_pending];
 
 	}
 
