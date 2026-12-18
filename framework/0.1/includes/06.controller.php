@@ -69,11 +69,9 @@
 				// Don't exceed 10 controllers
 
 					if ($controller_id++ > 10) {
-
+						$action_controller_id = NULL;
 						$controller_log[] = 'Controller depth limit reached';
-
 						break;
-
 					}
 
 				//--------------------------------------------------
@@ -305,7 +303,7 @@
 		//--------------------------------------------------
 		// Return
 
-			if (isset($controllers[$action_controller_id])) {
+			if ($action_controller_id > 0) {
 				$controller = $controllers[$action_controller_id];
 			} else {
 				$controller = NULL;
