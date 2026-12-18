@@ -52,7 +52,7 @@
 							try {
 								parse_str($this->path_data['query'], $this->parameters);
 							} catch (error_exception $e) {
-								// e.g. PHP Warning: parse_str(): Input variable nesting level exceeded 64
+								$this->parameters = []; // e.g. PHP Warning: parse_str(): Input variable nesting level exceeded 64
 							} finally {
 								restore_error_handler();
 							}
@@ -332,7 +332,7 @@
 								try {
 									parse_str($query_string, $parameters);
 								} catch (error_exception $e) {
-									// e.g. PHP Warning: parse_str(): Input variable nesting level exceeded 64
+									$parameters = []; // e.g. PHP Warning: parse_str(): Input variable nesting level exceeded 64
 								} finally {
 									restore_error_handler();
 								}
