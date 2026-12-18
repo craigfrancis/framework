@@ -218,7 +218,8 @@
 										return $new_url; // A controller would handle this.
 									}
 
-									if (is_file(view_path(route_folders($new_path)))) { // Does this cleaned up path point to a view file.
+									$view_path = view_path(route_folders($new_path));
+									if (strlen($view_path) <= PHP_MAXPATHLEN && is_file($view_path)) { // Does this cleaned up path point to a view file.
 										return $new_url; // There is a view file for this.
 									}
 
