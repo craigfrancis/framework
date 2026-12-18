@@ -1365,7 +1365,7 @@
 
 						$view_path = $this->view_path_get();
 
-						if ($view_path !== NULL) {
+						if ($view_path !== NULL && strlen($view_path) <= PHP_MAXPATHLEN) {
 
 							if (config::get('debug.level') >= 3) {
 
