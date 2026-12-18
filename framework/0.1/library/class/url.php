@@ -48,7 +48,14 @@
 						}
 
 						if (isset($this->path_data['query'])) {
-							parse_str($this->path_data['query'], $this->parameters);
+							set_error_handler('handle_error_to_exception');
+							try {
+								parse_str($this->path_data['query'], $this->parameters);
+							} catch (error_exception $e) {
+								// e.g. PHP Warning: parse_str(): Input variable nesting level exceeded 64
+							} finally {
+								restore_error_handler();
+							}
 						}
 
 					}
@@ -321,7 +328,14 @@
 							$query_string = config::get('request.query');
 							if ($query_string !== '' && $query_string !== NULL) {
 
-								parse_str($query_string, $parameters);
+								set_error_handler('handle_error_to_exception');
+								try {
+									parse_str($query_string, $parameters);
+								} catch (error_exception $e) {
+									// e.g. PHP Warning: parse_str(): Input variable nesting level exceeded 64
+								} finally {
+									restore_error_handler();
+								}
 
 								foreach ($parameters as $key => $value) {
 									if (array_key_exists($key, $this->parameters)) {

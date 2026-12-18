@@ -73,6 +73,13 @@
 
 	}
 
+	function handle_error_to_exception($severity, $message, $file, $line) {
+		if ($file != '' && $line > 0) {
+			$file .= ':' . $line;
+		}
+		throw new error_exception($message, $file, $severity);
+	}
+
 //--------------------------------------------------
 // Includes
 
