@@ -225,7 +225,7 @@
 		//--------------------------------------------------
 		// Include based controller
 
-			if ($action_controller_id == 0) {
+			if ($action_controller_id === 0) {
 
 				if ($building_path == '/home') {
 					$building_path = '';
