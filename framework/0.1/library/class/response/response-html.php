@@ -1365,7 +1365,7 @@
 
 						$view_path = $this->view_path_get();
 
-						if (strlen($view_path) > PHP_MAXPATHLEN) {
+						if (strlen($view_path ?? '') > PHP_MAXPATHLEN) {
 							$view_path = NULL;
 						}
 
