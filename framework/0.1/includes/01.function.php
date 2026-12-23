@@ -212,7 +212,7 @@
 		return new html_safe_value($html . ($tag == 'input' || $tag == 'link' ? ' />' : '>')); // Not ideal, as some attributes are not safe (e.g. <a href="?">)
 	}
 
-	final class html_safe_value implements JsonSerializable {
+	class html_safe_value implements JsonSerializable { // TODO: Would ideally be 'final', but would not support `class translated_value extends html_safe_value`
 
 		private $value = NULL;
 
