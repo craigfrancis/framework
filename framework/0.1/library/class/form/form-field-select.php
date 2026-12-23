@@ -303,9 +303,11 @@
 						}
 					} else {
 						foreach ($db_values as $value) {
-							$key = array_search($value, $this->option_values);
-							if ($key !== false && $key !== NULL) {
-								$values[] = $key;
+							if ($value !== NULL) { // Consistency with 'key' mode, where a NULL (usually record add... but for add or edit, a NULL should not match 0; but int 0 and string '0' can match).
+								$key = array_search($value, $this->option_values);
+								if ($key !== false && $key !== NULL) {
+									$values[] = $key;
+								}
 							}
 						}
 					}
